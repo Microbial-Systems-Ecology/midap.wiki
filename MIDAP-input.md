@@ -1,2 +1,2 @@
-# MIDAP input
+# TIFF images
 
