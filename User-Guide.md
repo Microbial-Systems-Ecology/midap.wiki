@@ -1,7 +1,7 @@
 1. Start pipeline as described above.
 
 2. Select the data type<br/>
-<img src="img/window_select.png" alt="drawing" width="300"/><br>
+<img src="images/window_1.png" alt="window 1" width="300"/><br>
 
 3. In case of family or mother machine, please select/add:
 - the **part of the pipeline** you want to run
