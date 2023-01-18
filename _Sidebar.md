@@ -1,6 +1,7 @@
 * [Home](https://github.com/Microbial-Systems-Ecology/midap/wiki/)
 * [Installation Local](https://github.com/Microbial-Systems-Ecology/midap/wiki/Installation-Local)
 * [How To Use](https://github.com/Microbial-Systems-Ecology/midap/wiki/How-To-Use)
+* [Modularity](https://github.com/Microbial-Systems-Ecology/midap/wiki/Modularity)
 * [MIDAP On Euler](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-On-Euler)
 * [MIDAP Input](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Input)
 * [MIDAP Output](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Output)
