@@ -18,55 +18,55 @@ The output folder structure is displayed for an example input-file `Pos1_GFP.tif
 │   ├── Pos1_GFP_frame000_seg_bin.png
 │   ├── ...
 └── track_output
-    ├── inputs_all_red.npz
-    ├── label_stack_delta.h5
-    ├── raw_inputs_delta.h5
-    ├── results_all_red.npz
-    ├── segmentations_delta.h5
-    └── track_output_delta.csv
+    ├── label_stack.h5
+    ├── raw_inputs.h5
+    ├── segmentations.h5
+    └── track_output.csv
 ```
 
-## Output files
+## Output files and folders
 
 ### cell_number.csv
 
-### Cutout images
+### ```cut_im```: cut out images
+Cut out of the raw image saved as png-file. Each file contains one time frame.
 
-### Raw images
+### ```raw_im```: raw images
+Raw image saved as png-file. Each file contains one time frame.
 
-### Segmentation images
+### ```seg_im```: segmentation images
+Labeled segmentation (each cell has own ID) of the raw image saved as tif-file. Each file contains one time frame.
 
-### Binary segmentation images
+### ```seg_im_bin```: binary segmentation images
+Binary segmentation (**no** cell ID) of the raw image saved as tif-file. Each file contains one time frame.
 
 ### Tracking output
 
-1. inputs_all_red.npz
+1. ```label_stack.h5```<br/>
+Contains numpy array of size (n, img_dim_1, img_dim_2) (n: number of frames, img_dim_1: image size 1st dimension, img_dim_2: image size 2nd dimension). The array contains the results of the tracking where each cell is tracked with one cell ID across all time frames.
 
-2. label_stack_delta.h5
+2. ```raw_inputs.h5```<br/>
+Contains numpy array of size (n, img_dim_1, img_dim_2) (n: number of frames, img_dim_1: image size 1st dimension, img_dim_2: image size 2nd dimension). The array contains all raw images  of the input image stack.
 
-3. raw_inputs_delta.h5
+3. ```segmentations.h5```<br/>
+Contains numpy array of size (n, img_dim_1, img_dim_2) (n: number of frames, img_dim_1: image size 1st dimension, img_dim_2: image size 2nd dimension). The array contains all labeled segmentations of the image stack.
 
-4. results_all_red.npz
+4. ```track_output.csv```<br/>
 
-5. segmentations_delta.h5
+The csv table contains information about all cells in all images (frames). Each entry of the table corresponds to a specific cell in the `label_stack.h5` with the respective `trackID` and `frame` number. 
 
-6. track_output_delta.csv
+The following features are provided per cell and time frame:
 
-The csv table contains information about all objects (cells) that were segmented. Each row contains the information about one specific cell (xxxxx) on one specific image (frame). If tracking was done, it also contains the tracking ID. 
-
-The following features are provided:
-TABLE 
-
-
-
-***
-
-# ...
-
-
-
-
-***
-
-# ...
+- `frame`: Time frame in the image sequence (starts at 0 and goes as far up as your number of time frames).
+- `labelID`: ID of the object in the current time frame. Ranges from 1 .. number_of_objects in the current time frame.
+- `lineageID`: ID of the linage. All cells that are children of a certain object should have the same lineageID. A value of -1 indicates a false detection.
+- `trackID`: ID of the part of the lineage tree. A value of -1 indicates a false detection. Events like appearance, disappearance and division will start a new track.
+- `x`: X-position in image.
+- `y`: Y-position in image.
+- `area`: Number of pixels of the region.
+- `intensity_mean`: Value with the mean intensity in the region.
+- `intensity_min`: Value with the least intensity in the region.
+- `intensity_max`: Value with the greatest intensity in the region.
+- `minor_axis_length`: The length of the minor axis of the ellipse that has the same normalized second central moments as the region.
+- `major_axis_length`: The length of the major axis of the ellipse that has the same normalized second central moments as the region.
 
