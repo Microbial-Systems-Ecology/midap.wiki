@@ -9,4 +9,4 @@
 * [Results Visualization](https://github.com/Microbial-Systems-Ecology/midap/wiki/Results-Visualization)
 * [Model Training](https://github.com/Microbial-Systems-Ecology/midap/wiki/Model-Training)
 * [Downstream Analysis](https://github.com/Microbial-Systems-Ecology/midap/wiki/Downstream-Analysis)
-* [Troubleshooting](https://github.com/Microbial-Systems-Ecology/midap/wiki/Trouble-Shooting)
+* [Troubleshooting](https://github.com/Microbial-Systems-Ecology/midap/wiki/Troubleshooting)
