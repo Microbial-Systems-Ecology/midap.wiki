@@ -57,13 +57,18 @@ if it prints "M1" in your terminal, you have Apple silicon in your Mac and can p
 
 1. Clone the repo, navigate to the directory containing the pipeline `cd midap` and download model weights and example files from polybox `./download_files.sh`. You can skip the download if you already downloaded the files for the standard installation.
 
-2. Go to the directory containing the environment file for the GPU environment via `cd ./gpu_install/mac_m1`. Create and activate the conda environment:
+2. Go to the directory containing the environment file for the GPU environment via `cd ./gpu_install/mac_arm_conda`. Create the conda environment (if miniconda is missing, it will ask you to install it):
 
 ```
-./install_miniforge.sh
+./install_midap_gpu.sh
 ```
 
-3. Tha package can be used and executed with the `~/miniforge3/envs/midap_gpu/bin/midap` command (see step 3 of the standard installation). Note that you need to include the full path if `miniforge` is not your default conda.
+3. Tha package can be used and executed with the `~/miniconda/envs/midap_gpu/bin/midap` command (see step 3 of the standard installation). Note that you need to include the full path if `miniconda` is not your default conda. Alternatively, you can activate the conda environment with the commands
+
+```
+source ~/miniconda/bin/activate
+conda activate midap_gpu
+```
 
 ### Installation for Linux and Macs with Intel chips
 
