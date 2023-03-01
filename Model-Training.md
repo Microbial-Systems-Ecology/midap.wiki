@@ -2,7 +2,7 @@ You can train the standard MIDAP UNet for segmentation from scratch, finetune ex
 
 ## Training models with MIDAP
 
-This directory concerns the customization of the segmentation models used in the MIDAP pipeline. You can:
+The directory `midap/training` concerns the customization of the segmentation models used in the MIDAP pipeline. You can:
 
 - Pre-process new training data.
 - Visualize the preprocessed data.
@@ -17,25 +17,46 @@ To download example data that can be used to run the scripts and notebooks run
 ./download_data.sh
 ```
 
+The structure of the directory looks as follows:
+```bash
+├── ...
+├── Caulobacter-crescentus
+│   └── CB15
+│       └── mKate2
+│           ├── flagellarKO
+│           │   ├── ...
+│           │   ├── VP_img_1_raw.tif
+│           │   └── VP_img_1_seg.tif
+├── ...
+```
+
+For each cell type and used imaging technique you find a pair of the raw image `_raw.tif` and the corresponding segmentation image `_seg.tif` stored within the same folder. In case you want to train your own models, you need to store your data (pairs of raw and segmentation images) in the same way.
+
 ### Data Pre-processing
 
 To train or finetune models you need at least one original image and the corresponding segmentation (labels). After 
 downloading the example data, you can find an example of such an original image in 
 `training_data/ZF270g/orig_img/img/pos33-eGFP_dual-A10200_cut.png` and an example of the segmentation in 
-`training_data/ZF270g/orig_img/mask/pos33-eGFP_dual-A10200_seg_2.png`. The pre-processing set is intended to prepare 
-this data for the training. This includes the split into a set for training, validation and testing, as well as, 
-patch generation and data augmentation. The pre-processing can be done with the scrip `preprocessing.py`. This script 
-accepts a variety of commandline arguments, to see the full signature, simply run `python preprocessing.py --help`. 
-Additionally, we provide a simple example in the jupyter notebook [preprocess.ipynb](https://github.com/Microbial-Systems-Ecology/midap/tree/main/training/notebook/preprocess.ipynb). 
+`training_data/ZF270g/orig_img/mask/pos33-eGFP_dual-A10200_seg_2.png`. The pre-processing step is included in the model training and does not have to be executed separately.
+
+We provide a simple example in the jupyter notebook [preprocess.ipynb](https://github.com/Microbial-Systems-Ecology/midap/tree/main/training/notebook/preprocess.ipynb). 
 After preprocessing the data, you can visualize the generated training data in the 
 [traindata_visualization.ipynb](https://github.com/Microbial-Systems-Ecology/midap/tree/main/training/notebook/traindata_visualization.ipynb) notebook. 
 
-**Note:** The preprocessing script can be run locally and takes usually less than 10 minutes. 
 
 ### Model training and testing
 
-The training of models can be done with the `train.py` script. Again, this script takes various command line arguments 
-and the signature can be displayed with `python train.py --help`. Additionally, we provide the notebook 
+The training of models can be done with the `train.py` script. This script takes various command line arguments 
+and the signature can be displayed with `python train.py --help`. 
+
+To start a training run for all pairs of images of one folder, type the following:
+
+```
+python train.py <path/to/your/images/*raw.tif
+```
+The default parametrization results in the generation of 250 training images per input image and epoch. You can increase this number by an increase of `--n_repeats`.
+
+Additionally, we provide the notebook 
 [training.ipynb](https://github.com/Microbial-Systems-Ecology/midap/tree/main/training//notebook/training.ipynb) that includes more details about the model training. Using this script 
 you can either train the standard UNet from scratch, finetune weights that are already in the pipeline or train custom 
 models. After the model is trained, you can perform some tests with the notebook 
@@ -65,5 +86,4 @@ self.segmentation_method = tf.keras.models.load_model(<path_to_model>)
 where `<path_to_model>` is the path where you saved the model.
 
 ### TODO:
-    - Data augmentation with `tf.data` API
     - Training of `cellpose` models
