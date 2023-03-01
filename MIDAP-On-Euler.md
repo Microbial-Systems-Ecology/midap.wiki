@@ -6,21 +6,23 @@ interactive. It is bad practice to leave jupyter notebooks running unattended.
 
 ### Installation of the pipeline
 
+**Please note:** If you are connecting from outside of the ETH network to the cluster, you first need to establish a VPN connection. Further instructions can be found here: [SciComp Wiki](https://scicomp.ethz.ch/wiki/Accessing_the_clusters#VPN).
+
 1. **[Mac only]**: Install [XQuartz](https://www.xquartz.org/) for X11 support (GUI forwarding from Euler) and start the software.
 
 2. Log into Euler with activated X11 forwarding: `ssh -X <username>@euler.ethz.ch`
 
-3. Clone the repo, navigate to the directory containing the pipeline `cd midap` and download model weights and example files from polybox `./download_files.sh`.
+3. Clone the repo and navigate to the directory containing the pipeline `cd midap`.
 
 4. Navigate to the Euler directory in the repo `cd ./euler` and create the virtual environment
 ```
 ./create_venv.sh
 ```
 At the end of script it will ask you if you want to add the source script to your `.bash_profile` if you choose to do 
-so, you won't need to do it manually in the next step.
+so, you won't need to do it manually in the next step. It is recommended to choose this option, if you are using Euler only to run MIDAP.
 
 5. Source the environment
-
+**Please note:** This step only needs to be executed, if you did not choose to add the source script to your profile in the previous step! In case you added the source script to your profile, you can skip this step.
 ```
 source source_venv.sh
 ```
@@ -33,14 +35,50 @@ source <path/to/your>/source_venv.sh
 ```
 where you fill in the absolute path to your source file.
 
-6. Navigate to the bin and start an interactive job with X11 forwarding
+6. Start an interactive job with X11 forwarding
 ```
-cd ../bin/
-bsub -XF -n 8 -R "rusage[ngpus_excl_p=1]" -Is bash
+srun --mem-per-cpu=4g --pty --x11 bash
 ```
 
-7. After the job starts you can run the pipeline in the same way as on your local machine (see main [README.md](../README.md)).
+7. After the job starts you can run the pipeline in the same way as on your local machine (see [User Guide](https://github.com/Microbial-Systems-Ecology/midap/wiki/How-To-Use)). Please note that the first run of MIDAP has to be executed from the `midap` directory:
 
+```
+cd midap
+midap
+```
+
+During this first run, example data and model weigts are downloaded.
+
+## Prepare config file for cluster run.
+
+Start the pipeline and set the parameters:
+
+```
+midap --prepare_config_cluster
+```
+
+During this run, only the parameters for a headless run of the pipeline are collected. For this reason, the pipeline only runs through the first two frames of a dataset.
+
+Restart of the pipeline in headless mode:
+
+```
+sbatch --mem-per-cpu=4g --time=4:00:00 --wrap "midap --restart <path/to/your/folder>"
+```
+
+## Copy data to Euler
+
+Data has to be copied via the command line to the cluster. You can either copy single files:
+
+```
+scp your_file username@euler.ethz.ch:/cluster/work/<path/to/your/folder>
+```
+
+or folders:
+```
+scp -r your_folder username@euler.ethz.ch:/cluster/work/<path/to/your/folder>
+```
+
+More information can be found here: https://scicomp.ethz.ch/wiki/Storage_and_data_transfer
 ## Jupyter on Euler
 
 For each step it is indicated if you should do this on your local machine [local] or on Euler [euler]. 
