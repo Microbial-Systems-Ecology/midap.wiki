@@ -7,6 +7,7 @@
 * [MIDAP Output](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Output)
 * [MIDAP Models](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Models)
 * [Manual Correction](https://github.com/Microbial-Systems-Ecology/midap/wiki/Manual-Correction)
+* [Reference Datasets](https://github.com/Microbial-Systems-Ecology/midap/wiki/Reference-Datasets)
 * [Results Visualization](https://github.com/Microbial-Systems-Ecology/midap/wiki/Results-Visualization)
 * [Model Training](https://github.com/Microbial-Systems-Ecology/midap/wiki/Model-Training)
 * [Downstream Analysis](https://github.com/Microbial-Systems-Ecology/midap/wiki/Downstream-Analysis)
