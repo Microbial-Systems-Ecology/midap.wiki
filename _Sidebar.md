@@ -5,6 +5,7 @@
 * [MIDAP On Euler](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-On-Euler)
 * [MIDAP Input](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Input)
 * [MIDAP Output](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Output)
+* [MIDAP Models](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Models)
 * [Manual Correction](https://github.com/Microbial-Systems-Ecology/midap/wiki/Manual-Correction)
 * [Results Visualization](https://github.com/Microbial-Systems-Ecology/midap/wiki/Results-Visualization)
 * [Model Training](https://github.com/Microbial-Systems-Ecology/midap/wiki/Model-Training)
