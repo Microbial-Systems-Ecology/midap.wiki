@@ -32,6 +32,9 @@ Refxx | E. coli with dynamic fluorescent marker (e.g. to track gene expression) 
 </html>
 
 ### Instructions for dataset providers
+
+If you would like to contribute a reference dataset, please get in touch with Glen, Astrid, or Olga. We may then ask you to upload the data and provide information as indicated below.
+
 <ol>
   <li>Update the details in the table if necessary.</li>
   <li>Upload the data into the Dropbox folder indicated above.</li>
