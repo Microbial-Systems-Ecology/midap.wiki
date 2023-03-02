@@ -9,7 +9,7 @@ The datasets are available here: https://www.dropbox.com/sh/jbgvb35h816u0wj/AAAm
 ID | Description | Microfluidics | Phase/Fluorescence | Provider | Frame rate | Comment
 -- | -- | -- | -- | -- | -- | --
 Ref01 | E. coli | Mother machine | Phase only | Stephanie / Daan | 8 min | 2 positions
-Ref02 | E. coli auxotrophs | Family machine | PH, GFP, RFP | Alma | 10 min | Two auxotrophic E coli strains in chambers of 60x60 um, with 160x magnification (1 pixel = 0.041 um). Published in: Dal Co et al, Nat Eco Evo 2020.Datasets by Alma described here: description_of_data.docx
+Ref02 | E. coli auxotrophs | Family machine | PH, GFP, RFP | Alma | 10 min | Two auxotrophic E coli strains in chambers of 60x60 um, with 160x magnification (1 pixel = 0.041 um). Published in: Dal Co et al, Nat Eco Evo 2020.
 Ref03 | E. coli | Family machine | PH only? | Alma / Simon | 1.45 min | E coli strain growing in microfluidic chambers of 60x40 um, images are taken every 1.45 min, with 100x magnification (1 pixel = 0.066 um). This fast imaging was used to track cells and measure growth rate. Published in: Dal Co et al, Phil Transaction B, 2019.
 Ref04 | E. coli auxotrophs ( ?) | Family machine | PH, GFP, RFP | Alma / Simon | 6 min | E coli strain growing in microfluidic chambers of 60x40 um, images are taken every 6 min, with 100x magnification (1 pixel = 0.066 um). Published in: Dal Co et al, Phil Transaction B, 2019.
 Ref05 | E. coli auxotrophs | Family machine | PH, GFP, mCherry | Gabri | 10 min | Dmet Dilv post-switch
