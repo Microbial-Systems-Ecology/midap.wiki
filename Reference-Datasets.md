@@ -41,11 +41,11 @@ If you would like to contribute a reference dataset, please get in touch with Gl
   <li>Upload data for 1 position only, with imaging over at least a couple of hours.</li>
   <li>Imaging parameters:
     <ol>
-      <li><p>Time-lapse images with at least 50 frames</p></li>
-      <li><p>Mother or family machines</p></li>
-      <li><p>At least 100x magnification</p></li>
-      <li><p>Cells are sharp, high contrast with the background, no blur between frames</p></li>
-      <li><p>Imaged with PH or PH and one or two fluorescence channels</p></li>
+      <li>Time-lapse images with at least 50 frames</li>
+      <li>Mother or family machines</li>
+      <li>At least 100x magnification</li>
+      <li>Cells are sharp, high contrast with the background, no blur between frames</li>
+      <li>Imaged with PH or PH and one or two fluorescence channels</li>
     </ol>
   </li>
   <li>Format:
