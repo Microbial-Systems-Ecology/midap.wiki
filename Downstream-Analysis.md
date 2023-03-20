@@ -1,4 +1,4 @@
-# Single cell growth rate from area
+# Single cell growth rate based on cell area
 
 ***
 
@@ -59,3 +59,4 @@
 >    
 >         ### Results: growth$growth_rate_perHour, growth$growth_RMSD, area_in_µm2
 >     }
+
