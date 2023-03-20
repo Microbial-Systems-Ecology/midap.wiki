@@ -4,7 +4,7 @@
 
 
 ## Code snippet in R
-### to compute the single cell growth rate [1/h], the respective RMSD, and the cell area [µm2]
+to compute the single cell growth rate [1/h], the respective RMSD, and the cell area [µm2]
 
 
 >     growthRate_from_area <- function(csv, min_image_number) { 
