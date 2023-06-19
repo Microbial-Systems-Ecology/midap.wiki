@@ -39,10 +39,28 @@ optional arguments:
 <img src="images/window_2.png" alt="window 2" width="500"/><br>
 
 By default the phase images are not segmented. In case you would like to do cell segmentation and tracking for your phase images, please click the box next to the respective field.<br>
-**Please note:** all input fields are case sensitive!
+**Please note:** all input fields are case sensitive! <br>
+**Advanced options:** There are a couple of advanced options which are explained in section below.
 
 5. Select chamber/region to analyze with the interactive cutout:<br/>
 <img src="images/window_3.png" alt="window 3" width="500"/><br>
 
 6. Select the model weights for the cell segmentation per channel:<br/>
 <img src="images/window_4.png" alt="window 4" width="500"/><br>
+
+### Advanced options
+
+The advanced options of the pipeline include experimental options and options that most people don't use in a normal run of the pipeline. They are inside a collapsible at the bottom of the second window.
+
+<img src="images/advanced_options.png" alt="advanced options" width="500"/><br>
+
+In the first section, one can select which output files should be kept. Note that this does not reduce the memory necessary during the run, but just automatically deltes files after a successful run! By using the checkboxes one can choose the following:
+
+- "Original file copy": This is a copy of the original image stack used to run the pipeline
+- "Raw images": These are the extracted images from the stack used for the pipeline.
+- "Cut images": These are the images that where cutout from the raw images after the box selection.
+- "Segmented images (labeled)": The segmented images as `.tif` file, where each cell is segmented by a label.
+- "Segmented images (binary)": The segmented images as `.png` file, where each cell is segmented in binary mode for visualization.
+- "Segmented images (tracking)": A copy of the segmeted label images that can be used to match the image stack of the tracking output back to the original segmentation.
+
+In the image thresholding section, one can select a brightness threshold that will be applied to all images before they enter the segmentation entworks. Note that the saved images will not be thresholded, but have the original brighness. In the `notebook` folder is a notebook that can help with the selection of an appropriate threshold. Brightness-thresholding works by clipping the dynamic range of the image. E.g. assuming the brightness range of the original image is 0 to 1, choosing a value of 0.75 means that all pixel values above 0.75 will be set to 0.75.
