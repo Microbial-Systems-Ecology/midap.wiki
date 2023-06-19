@@ -2,7 +2,7 @@
 
 The installation was tested on macOS Big Sur (11.6.7), Ubuntu 22.04 and WSL II on Win 11. Note that the standard installation does **not** support GPUs. If you want to run the pipeline with GPU support, please have a look at the relevant sections below.
 
-1. Clone the repo, navigate to the directory containing the pipeline `cd midap` and download model weights and example files from polybox `./download_files.sh`.
+1. Clone the repo, navigate to the directory containing the pipeline `cd midap`.
 
 2. Create and activate the conda environment:
 
@@ -29,6 +29,8 @@ optional arguments:
                        generated in the current working directory. This option is meant generate config file templates
                        for the '--headless' mode. Note that this will overwrite if a file already exists.
 ```
+
+Running the pipeline for the first time will automatically download the necessary files. These files are a few GB and might take some time.
 
 ### Common issues
 
