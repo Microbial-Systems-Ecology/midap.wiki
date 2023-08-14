@@ -29,7 +29,7 @@ optional arguments:
 3. Select the input data type, the target folder containing the data, the file format and the identifier of the position/experiment:<br/>
 <img src="images/window_1.png" alt="window 1" width="400"/><br>
 
-4. In case of `Family_Machine`, please select/add:
+4. In case of `Family_Machine` or `Mother_Machine`, please select/add:
 - **Part of the pipeline** you want to run
 - **Frame numbers** to be analyzed
 - **Identifier** of the phase channel
@@ -40,10 +40,12 @@ optional arguments:
 
 By default the phase images are not segmented. In case you would like to do cell segmentation and tracking for your phase images, please click the box next to the respective field.<br>
 **Please note:** all input fields are case sensitive! <br>
-**Advanced options:** There are a couple of advanced options which are explained in section below.
+**Advanced options:** There are a couple of advanced options which are explained in section below. These options can differ between the data types `Family_Machine` and `Mother_Machine`
 
 5. Select chamber/region to analyze with the interactive cutout:<br/>
+For data type `Family_Machine`, you can select a single chamber:<br/>
 <img src="images/window_3.png" alt="window 3" width="500"/><br>
+For data type `Mother_Machine`, you can should select the first chamber from the left that contains cells, all other chamber to the right of the selected chamber should be recognized automatically (this can take several seconds). If not all chambers are recognized, try to slightly resize the selected region:
 
 6. Select the model weights for the cell segmentation per channel:<br/>
 <img src="images/window_4.png" alt="window 4" width="500"/><br>
