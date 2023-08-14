@@ -90,6 +90,3 @@ where `<path_to_model>` is the path where you saved the model.
 MIDAP also contains finetuned versions of the Omnipose models `bact_fluor_omni` and `bact_phase_omni`. The finetuning of Omnipose models is not as straightforward with the package as the UNet finetuning, because it relies on the command line interface of Omnipose. More information about this can be found inside the `cellpose` directory of the `training` folder. 
 
 The available finetuned models were trained in the same way as described in the Omnipose paper and [website](https://omnipose.readthedocs.io/training.html), once for fluorecence and once for phase channels. For this we downloaded the entire dataset and retrained the model. Afterwards we trained the model in the same way for another 50 epochs where we replaced the original datasets with the training data of MIDAP. 
-
-### TODO:
-    - Training of `cellpose` models

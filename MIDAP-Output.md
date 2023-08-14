@@ -1,5 +1,7 @@
 ## Output folder structure
 
+### Family Machine
+
 The output folder structure is displayed for an example input-file `Pos1_GFP.tiff`. Here, the folder structure for only one channel is shown. The folder structure for all analyzed channels of a tiff-stack looks the same. 
 
 ```bash
@@ -23,6 +25,38 @@ The output folder structure is displayed for an example input-file `Pos1_GFP.tif
     ├── segmentations.h5
     └── track_output.csv
 ```
+
+### Mother Machine
+
+The output folder structure is displayed for an example input-file `Pos1_GFP.tiff`. Here, the folder structure for only one channel is shown. The folder structure for all analyzed channels of a tiff-stack looks the same. 
+
+```bash
+├── Pos1_GFP.tiff
+├── raw_im
+│   ├── Pos1_GFP_frame000.png
+│   ├── ...
+├── combined_lineages.csv
+├── chamber_0
+│   ├── cell_number.csv
+│   ├── cut_im
+│   |   ├── Pos1_GFP_frame000_cut.png
+│   |   ├── ...
+│   ├── seg_im
+│   |   ├── Pos1_GFP_frame000_seg.tif
+│   |   ├── ...
+│   ├── seg_im_bin
+│   |   ├── Pos1_GFP_frame000_seg_bin.png
+│   |   ├── ...
+│   └── track_output
+│       ├── label_stack.h5
+│       ├── raw_inputs.h5
+│       ├── segmentations.h5
+│       └── track_output.csv
+├── ...
+└── chamber_n
+    ├── ...
+```
+
 
 ## Output files and folders
 
@@ -69,4 +103,9 @@ The following features are provided per cell and time frame:
 - `intensity_max`: Value with the greatest intensity in the region.
 - `minor_axis_length`: The length of the minor axis of the ellipse that has the same normalized second central moments as the region.
 - `major_axis_length`: The length of the major axis of the ellipse that has the same normalized second central moments as the region.
+<br/>
+<br/>
+5. ```combined_lineages.csv```<br/>
+
+The csv file is only available for the Mother Machine analysis. The csv table contains information about all cells in all images (frames) of all chambers. It is the concatenation of all `track_output.csv` files of all chambers, where an additional `chamber` column was added.
 

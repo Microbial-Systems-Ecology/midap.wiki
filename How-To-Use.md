@@ -45,7 +45,8 @@ By default the phase images are not segmented. In case you would like to do cell
 5. Select chamber/region to analyze with the interactive cutout:<br/>
 For data type `Family_Machine`, you can select a single chamber:<br/>
 <img src="images/window_3.png" alt="window 3" width="500"/><br>
-For data type `Mother_Machine`, you can should select the first chamber from the left that contains cells, all other chamber to the right of the selected chamber should be recognized automatically (this can take several seconds). If not all chambers are recognized, try to slightly resize the selected region:
+For data type `Mother_Machine`, you can should select the first chamber from the left that contains cells, all other chamber to the right of the selected chamber should be recognized automatically (this can take several seconds). If not all chambers are recognized, try to slightly resize the selected region: <br/>
+<img src="images/window_3_1.png" alt="window 3 1" width="500"/><br>
 
 6. Select the model weights for the cell segmentation per channel:<br/>
 <img src="images/window_4.png" alt="window 4" width="500"/><br>
@@ -56,7 +57,7 @@ The advanced options of the pipeline include experimental options and options th
 
 <img src="images/advanced_options.png" alt="advanced options" width="500"/><br>
 
-In the first section, one can select which output files should be kept. Note that this does not reduce the memory necessary during the run, but just automatically deltes files after a successful run! By using the checkboxes one can choose the following:
+In the first section, one can select which output files should be kept. Note that this does not reduce the memory necessary during the run, but just automatically deletes files after a successful run! By using the checkboxes one can choose the following:
 
 - "Original file copy": This is a copy of the original image stack used to run the pipeline
 - "Raw images": These are the extracted images from the stack used for the pipeline.
@@ -66,3 +67,9 @@ In the first section, one can select which output files should be kept. Note tha
 - "Segmented images (tracking)": A copy of the segmeted label images that can be used to match the image stack of the tracking output back to the original segmentation.
 
 In the image thresholding section, one can select a brightness threshold that will be applied to all images before they enter the segmentation entworks. Note that the saved images will not be thresholded, but have the original brighness. In the `notebook` folder is a notebook that can help with the selection of an appropriate threshold. Brightness-thresholding works by clipping the dynamic range of the image. E.g. assuming the brightness range of the original image is 0 to 1, choosing a value of 0.75 means that all pixel values above 0.75 will be set to 0.75.
+
+The remove border cell checkbox is only available for the `Family_Machine` data type. It will remove all cells that touch the border of the image. This is useful if the cells are not fully visible in the image.
+
+For the `Mother_Machine` data type, one can choose to mark the top-most or bottom-most cell in the tracking file. This can be used to indicate the mother cell.
+
+
