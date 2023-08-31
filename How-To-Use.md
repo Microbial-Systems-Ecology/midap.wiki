@@ -70,6 +70,8 @@ In the image thresholding section, one can select a brightness threshold that wi
 
 The remove border cell checkbox is only available for the `Family_Machine` data type. It will remove all cells that touch the border of the image. This is useful if the cells are not fully visible in the image.
 
+The **Fluorescence change analysis** checkbox will trigger postprocessing for datasets containing cells with changing fluorescence. More information can be found here: [MIDAP Output](https://github.com/Microbial-Systems-Ecology/midap/wiki/MIDAP-Output).
+
 For the `Mother_Machine` data type, one can choose to mark the top-most or bottom-most cell in the tracking file. This can be used to indicate the mother cell.
 
 

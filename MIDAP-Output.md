@@ -94,7 +94,7 @@ The following features are provided per cell and time frame:
 - `frame`: Time frame in the image sequence (starts at 0 and goes as far up as your number of time frames).
 - `labelID`: ID of the object in the current time frame. Ranges from 1 .. number_of_objects in the current time frame.
 - `lineageID`: ID of the linage. All cells that are children of a certain object should have the same lineageID. A value of -1 indicates a false detection.
-- `trackID`: ID of the part of the lineage tree. A value of -1 indicates a false detection. Events like appearance, disappearance and division will start a new track.
+- `trackID`: Unique track ID across timeframes. ID stays the same for one cell over all timeframes where it is present. Events like appearance, disappearance and division will start a new track. A value of -1 indicates a false detection.
 - `x`: X-position in image.
 - `y`: Y-position in image.
 - `area`: Number of pixels of the region.
@@ -103,9 +103,12 @@ The following features are provided per cell and time frame:
 - `intensity_max`: Value with the greatest intensity in the region.
 - `minor_axis_length`: The length of the minor axis of the ellipse that has the same normalized second central moments as the region.
 - `major_axis_length`: The length of the major axis of the ellipse that has the same normalized second central moments as the region.
+
+Only for fluorescence change analysis:
+- `mean_norm_intensity_CHANNEL`: Mean intensity of cell for respective channel based on normalized image. This column is **only** added to the tracking output of the phase channel and for each fluorescence channel in the dataset one column is added. 
+- `mean_raw_intensity_CHANNEL`: Mean intensity of cell for respective channel based on original image. This column is **only** added to the tracking output of the phase channel and for each fluorescence channel in the dataset one column is added.
 <br/>
 <br/>
 5. ```combined_lineages.csv```<br/>
-
 The csv file is only available for the Mother Machine analysis. The csv table contains information about all cells in all images (frames) of all chambers. It is the concatenation of all `track_output.csv` files of all chambers, where an additional `chamber` column was added.
 
