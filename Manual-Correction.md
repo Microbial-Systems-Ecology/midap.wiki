@@ -5,6 +5,6 @@ usage: correct_segmentation [-h] --path_img PATH_IMG --path_seg PATH_SEG
 
 optional arguments:
   -h, --help           show this help message and exit
-  --path_img PATH_IMG  Path to raw image folder.
+  --path_img PATH_IMG  Path to the folder with the cropped images.
   --path_seg PATH_SEG  Path to segmentation folder.
 ```
