@@ -144,3 +144,19 @@ where `<path_to_model>` is the path where you saved the model.
 MIDAP also contains finetuned versions of the Omnipose models `bact_fluor_omni` and `bact_phase_omni`. The finetuning of Omnipose models is not as straightforward with the package as the UNet finetuning, because it relies on the command line interface of Omnipose. More information about this can be found inside the `cellpose` directory of the `training` folder. 
 
 The available finetuned models were trained in the same way as described in the Omnipose paper and [website](https://omnipose.readthedocs.io/training.html), once for fluorecence and once for phase channels. For this we downloaded the entire dataset and retrained the model. Afterwards we trained the model in the same way for another 50 epochs where we replaced the original datasets with the training data of MIDAP. 
+
+### StarDist
+
+Once you have trained your own StarDist models, you can add them to the MIDAP pipeline. To do so, generate a new folder in the following directory: `../model_weights/model_weights_stardist/`. Please choose a clearly assignable name for your folder (like the species you used for training the model). Within this created folder place the following files: config.json, thresholds.json, weights_last.h5
+The folder structure should look as follows:
+```bash
+├── ...
+├── model_weights
+│   └── model_weights_stardist
+│       └── my_new_model
+│           ├── config.json
+│           ├── thresholds.json
+│           └── weights_last.h5
+├── ...
+```
+These three files are needed to define and load a self-trained StarDist model. Once your files have been added to the folder, your StarDist model should show up during the selection process.
