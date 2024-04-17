@@ -1,6 +1,6 @@
 ## Standard Installation
 
-The installation was tested on macOS Big Sur (11.6.7), Ubuntu 22.04 and WSL II on Win 11. Note that the standard installation does **not** support GPUs. If you want to run the pipeline with GPU support, please have a look at the relevant sections below.
+The installation was tested on macOS Ventura (13.0), Ubuntu 22.04 and WSL II on Win 11. The standard installation does support GPUs on Mac computers with Apple silicon or AMD GPUs. In case you have an older macOS version installed, please make sure to upgrade to the latest one.
 
 1. Clone the repo, navigate to the directory containing the pipeline `cd midap`.
 
@@ -45,32 +45,9 @@ If this does not fix your problems, please create an issue on the github page.
 
 ## Installation with GPU support
 
-It is not possible to have `tensorflow` and `pytorch` installed in the same environment without building the packages from source. Therefore, installing the environment with GPU support will only install `tensorflow` and models like `omnipose` that rely on `pytorch` won't be available. If you need both packages build with GPU support, please build them from source into a new environment.
-
 ### Installation for Macs with Apple silicon (M1 or M2 chips)
 
-If you are not sure if you have an M1 or M2 mac, please execute the following line in a terminal
-
-```
-if [[ ${OSTYPE} = darwin* ]] && [[ $(uname -m) == "arm64" ]]; then echo "M1"; fi 
-```
-
-if it prints "M1" in your terminal, you have Apple silicon in your Mac and can proceed here, otherwise go to the Mac and Linux instructions.
-
-1. Clone the repo, navigate to the directory containing the pipeline `cd midap` and download model weights and example files from polybox `./download_files.sh`. You can skip the download if you already downloaded the files for the standard installation.
-
-2. Go to the directory containing the environment file for the GPU environment via `cd ./gpu_install/mac_arm_conda`. Create the conda environment (if miniconda is missing, it will ask you to install it):
-
-```
-./install_midap_gpu.sh
-```
-
-3. Tha package can be used and executed with the `~/miniconda/envs/midap_gpu/bin/midap` command (see step 3 of the standard installation). Note that you need to include the full path if `miniconda` is not your default conda. Alternatively, you can activate the conda environment with the commands
-
-```
-source ~/miniconda/bin/activate
-conda activate midap_gpu
-```
+Please follow the instructions for the standard installation (see above).
 
 ### Installation for Linux and Macs with Intel chips
 
