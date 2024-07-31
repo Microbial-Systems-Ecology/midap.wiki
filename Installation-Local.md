@@ -7,8 +7,9 @@ The installation was tested on macOS Ventura (13.0), Ubuntu 22.04 and WSL II on 
 2. Create and activate the conda environment:
 
 ```
-conda env update -f environment.yml
+conda create --name midap python=3.10
 conda activate midap
+pip install -e .
 ```
 
 3. Once the conda environment is activated, you can run the module from anywhere via `midap`. The module accepts arguments and has the following signature:
@@ -45,22 +46,8 @@ If this does not fix your problems, please create an issue on the github page.
 
 ## Installation with GPU support
 
-### Installation for Macs with Apple silicon (M1 or M2 chips)
+The latest versions of MIDAP automatically install all packages with GPU support. So no longer a separate installation for GPU support is required.
 
-Please follow the instructions for the standard installation (see above).
-
-### Installation for Linux and Macs with Intel chips
-
-1. Clone the repo, navigate to the directory containing the pipeline `cd midap` and download model weights and example files from polybox `./download_files.sh`. You can skip the download if you already downloaded the files for the standard installation.
-
-2. Go to the directory containing the environment file for the GPU environment via `cd ./gpu_install/linux_mac_intel`. Create and activate the conda environment:
-
-```
-conda env update -f environment_gpu.yml
-conda activate midap_gpu
-```
-
-3. Tha package can be used and executed with the `midap` command (see step 3 of the standard installation).
 
 
 
