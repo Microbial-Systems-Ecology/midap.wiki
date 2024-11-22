@@ -1,12 +1,30 @@
 ## Standard Installation
 
-The installation was tested on macOS Ventura (13.0), Ubuntu 22.04 and WSL II on Win 11. The standard installation does support GPUs on Mac computers with Apple silicon or AMD GPUs. In case you have an older macOS version installed, please make sure to upgrade to the latest one.
+The installation was tested on macOS Sequoia (15.1) and Ubuntu 22.04.
 
-1. Clone the repo, navigate to the directory containing the pipeline `cd midap`.
+MIDAP requires Python 3.10. To create an environemnt with the right Python version, please use conda. Further instructions for the download of miniconda can be found [here](https://docs.anaconda.com/miniconda/install/).
+
+### Installation with pip
+
+Create a conda environment and install midap with pip within the conda environment:
+```
+conda create --name midap python=3.10
+conda activate midap
+pip install midap
+```
+
+### Clone of GitHub repository and installation with pip
+
+In case you want to download the source code, you can also clone the repository and then install MIDAP using pip:
+
+1. Clone of GitHub repository:
+- Clone the repo, navigate to the directory containing the pipeline `cd midap`.
+- Download the [latest release](https://github.com/Microbial-Systems-Ecology/midap/releases) and unpack the tar.gz-file. Then navigate to the unpacked directory using the command line `cd midap-VERSION` (and add your version number).
 
 2. Create and activate the conda environment:
 
 ```
+cd midap
 conda create --name midap python=3.10
 conda activate midap
 pip install -e .
