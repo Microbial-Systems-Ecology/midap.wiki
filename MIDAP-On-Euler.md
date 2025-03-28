@@ -4,24 +4,33 @@ interactive. It is bad practice to leave jupyter notebooks running unattended.
 <br/>
 ## MIDAP on Euler
 
+### Access the pre-installed version (Eawag sharholders)
+
+If you are part of the Eawag, you will have access to a maintaned and pre-installed version of midap on the cluster.
+In order to activate it, simply log in to euler and use 
+
+```
+source /cluster/project/eawag/p07001/midap/midap-intern/euler/source_venv.sh
+```
+you will know if this was successfull if your command line changes to `(midap) username@euler-node`
+
 ### Installation of the pipeline
 
 **Please note:** If you are connecting from outside of the ETH network to the cluster, you first need to establish a VPN connection. Further instructions can be found here: [SciComp Wiki](https://scicomp.ethz.ch/wiki/Accessing_the_clusters#VPN).
 
-1. **[Mac only]**: Install [XQuartz](https://www.xquartz.org/) for X11 support (GUI forwarding from Euler) and start the software.
+1. Log into Euler with activated X11 forwarding: `ssh <username>@euler.ethz.ch`
 
-2. Log into Euler with activated X11 forwarding: `ssh -X <username>@euler.ethz.ch`
+2. Clone the repo and navigate to the directory containing the pipeline `cd midap`.
 
-3. Clone the repo and navigate to the directory containing the pipeline `cd midap`.
+3. Navigate to the Euler directory in the repo `cd ./euler` and create the virtual environment
 
-4. Navigate to the Euler directory in the repo `cd ./euler` and create the virtual environment
 ```
 ./create_venv.sh
 ```
 At the end of script it will ask you if you want to add the source script to your `.bash_profile` if you choose to do 
 so, you won't need to do it manually in the next step. It is recommended to choose this option, if you are using Euler only to run MIDAP.
 
-5. Source the environment
+4. Source the environment
 **Please note:** This step only needs to be executed, if you did not choose to add the source script to your profile in the previous step! In case you added the source script to your profile, you can skip this step.
 ```
 source source_venv.sh
@@ -35,34 +44,45 @@ source <path/to/your>/source_venv.sh
 ```
 where you fill in the absolute path to your source file.
 
-6. Start an interactive job with X11 forwarding
-```
-srun --mem-per-cpu=4g --pty --x11 bash
-```
-
-7. After the job starts you can run the pipeline in the same way as on your local machine (see [User Guide](https://github.com/Microbial-Systems-Ecology/midap/wiki/How-To-Use)). Please note that the first run of MIDAP has to be executed from the `midap` directory:
-
-```
-cd midap
-midap
-```
-
-During this first run, example data and model weigts are downloaded.
-
 ## Prepare config file for cluster run.
 
-Start the pipeline and set the parameters:
+Start the pipeline on your local machine and set the parameters:
 
 ```
 midap --prepare_config_cluster
 ```
 
-During this run, only the parameters for a headless run of the pipeline are collected. For this reason, the pipeline only runs through the first two frames of a dataset.
+During this run, only the parameters for a headless run of the pipeline are collected. For this reason, the pipeline does not start any analysis on your computer. 
+A settings file for the headless mode will be added to the input folder and you can copy the entire folder to your euler scratch 
 
-Restart of the pipeline in headless mode:
+Restart of the pipeline in headless mode (on euler):
 
 ```
-sbatch --mem-per-cpu=4g --time=4:00:00 --wrap "midap --restart <path/to/your/folder>"
+#with a GPU
+sbatch -G 1 --mem-per-cpu=16g --time=24:00:00 --wrap "midap --headless_cluster <path/to/your/folder>"
+
+#with no GPU (i.e if you dont have access to GPU on euler)
+sbatch --mem-per-cpu=16g --time=24:00:00 --wrap "midap --headless_cluster <path/to/your/folder>"
+```
+note, that the `--time` parameter sets the maximum time after which the job will be canceled. if you have a very intensive job, you may have to increase this. 
+most cases, 24 hours should suffice
+
+to check on the status you can use 
+
+```
+squeue
+```
+
+and for more details about one of the jobs
+
+```
+myjobs -j JOBID
+```
+
+after your run has finished, a log file will be added to the location from where you exectued the sbatch command with a the name `slurm-JOBID.out`. to view it use
+
+```
+cat slurm-JOBID.out1
 ```
 
 ## Copy data to Euler
@@ -70,13 +90,17 @@ sbatch --mem-per-cpu=4g --time=4:00:00 --wrap "midap --restart <path/to/your/fol
 Data has to be copied via the command line to the cluster. You can either copy single files:
 
 ```
-scp your_file username@euler.ethz.ch:/cluster/work/<path/to/your/folder>
+scp your_file username@euler.ethz.ch:/cluster/scratch/<path/to/your/folder>
 ```
 
 or folders:
 ```
-scp -r your_folder username@euler.ethz.ch:/cluster/work/<path/to/your/folder>
+scp -r your_folder username@euler.ethz.ch:/cluster/scratch/<path/to/your/folder>
 ```
+
+**hint:** if you are in the ETH domain, your cluster directory will be `/cluster/scratch/username`, where `username` corresponds to your ETH login name
+**hint:** for a nice data transfer GUI you can use https://www.globus.org/. There, you can sign up with your eth account, which will give you automatic access to euler. 
+you will need to install https://www.globus.org/globus-connect-personal on your local computer to enable data transfer from and to it
 
 More information can be found here: https://scicomp.ethz.ch/wiki/Storage_and_data_transfer
 ## Jupyter on Euler
