@@ -13,6 +13,7 @@ In order to activate it, simply log in to euler and use
 source /cluster/project/eawag/p07001/midap/midap-intern/euler/source_venv.sh
 ```
 you will know if this was successfull if your command line changes to `(midap) username@euler-node`
+**note:** if you are in the Eawag Ackermann group, but dont have access to the app, please inform the midap maintainer so we can add you to the group.
 
 ### Installation of the pipeline
 
@@ -55,6 +56,8 @@ midap --prepare_config_cluster
 During this run, only the parameters for a headless run of the pipeline are collected. For this reason, the pipeline does not start any analysis on your computer. 
 A settings file for the headless mode will be added to the input folder and you can copy the entire folder to your euler scratch 
 
+## Run prepared folder on cluster
+
 Restart of the pipeline in headless mode (on euler):
 
 ```
@@ -85,17 +88,35 @@ after your run has finished, a log file will be added to the location from where
 cat slurm-JOBID.out1
 ```
 
+## Run prepared folder in parallel mode on cluster
+
+The euler cluster has the advantage, that many jobs can be started at the same time. This means, that instead of processing your data on position at a time, on euler all positions can be processed at the same time, each with its own job
+for this, a script has been prepared that submitts all these jobs automatically
+
+to run parallel processing use:
+
+```
+sh MIDAP/INSTALL/PATH/midap/euler/run_midap_folder_parallel.sh PATH/TO/JOB/FOLDER
+```
+
+for eawag shareholders (Ackermann group) the command will be:
+
+```
+sh /cluster/project/eawag/p07001/midap/euler/run_midap_folder_parallel.sh PATH/TO/JOB/FOLDER
+```
+
+
 ## Copy data to Euler
 
 Data has to be copied via the command line to the cluster. You can either copy single files:
 
 ```
-scp your_file username@euler.ethz.ch:/cluster/scratch/<path/to/your/folder>
+scp your_file username@euler.ethz.ch:/cluster/scratch/username/<path/to/your/folder>
 ```
 
 or folders:
 ```
-scp -r your_folder username@euler.ethz.ch:/cluster/scratch/<path/to/your/folder>
+scp -r your_folder username@euler.ethz.ch:/cluster/scratch/username/<path/to/your/folder>
 ```
 
 **hint:** if you are in the ETH domain, your cluster directory will be `/cluster/scratch/username`, where `username` corresponds to your ETH login name
