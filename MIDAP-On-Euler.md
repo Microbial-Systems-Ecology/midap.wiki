@@ -102,7 +102,7 @@ sh MIDAP/INSTALL/PATH/midap/euler/run_midap_folder_parallel.sh PATH/TO/JOB/FOLDE
 for eawag shareholders (Ackermann group) the command will be:
 
 ```
-sh /cluster/project/eawag/p07001/midap/euler/run_midap_folder_parallel.sh PATH/TO/JOB/FOLDER
+sh /cluster/project/eawag/p07001/midap/midap-intern/euler/run_midap_folder_parallel.sh PATH/TO/JOB/FOLDER
 ```
 
 
